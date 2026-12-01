@@ -30,9 +30,6 @@ vim.lsp.config("suhpy", {
         vim.lsp.completion.enable(true, client.id, bufnr, {
             autotrigger = true,
         })
-        -- omnifunc autotrigger on char
-        vim.keymap.set("i", ".", ".<C-X><C-O>", { remap = false })
-        vim.keymap.set("i", "(", "(<C-X><C-O>", { remap = false })
     end
 })
 vim.lsp.enable("suhpy")
@@ -57,6 +54,8 @@ vim.lsp.config("typstlsp",  {
 })
 vim.lsp.enable("typstlsp")
 
+
+-- C++ lsp
 vim.lsp.config("clangd", {
     cmd = { 'clangd', '--background-index' },
     root_markers = { ".git"},
@@ -65,13 +64,25 @@ vim.lsp.config("clangd", {
         vim.lsp.completion.enable(true, client.id, bufnr, {
             autotrigger = true,
         })
-        -- omnifunc autotrigger on char
-        vim.keymap.set("i", ".", ".<C-X><C-O>", { remap = false })
-        vim.keymap.set("i", "(", "(<C-X><C-O>", { remap = false })
-        vim.keymap.set("i", ">", "><C-X><C-O>", { remap = false })
     end,
 })
 vim.lsp.enable({'clangd'})
+
+
+-- rust lsp
+vim.lsp.config("rust-analyzer", {
+    cmd = { 'rust-analyzer' },
+    root_markers = { ".git", "Cargo.toml" },
+    filetypes = { 'rust' },
+
+    on_attach = function(client, bufnr)
+        vim.lsp.completion.enable(true, client.id, bufnr, {
+            autotrigger = true,
+        })
+    end,
+})
+vim.lsp.enable({'rust-analyzer'})
+
 
 -- show pop up menu
 vim.cmd("set completeopt=fuzzy,menuone,popup,noselect")
