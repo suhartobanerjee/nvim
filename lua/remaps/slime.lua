@@ -4,7 +4,7 @@ function customPythonMappings()
     local opts = {silent = true}
 
     -- to split and open terminal
-    vim.keymap.set('n', '<localleader>ps', ':botright split | resize 21<CR>:term<CR>iconda activate $CDE<CR>ipython<CR><C-\\><C-n><C-W>k:SlimeConfig<CR><CR>', opts)
+    vim.keymap.set('n', '<localleader>ps', ':bot split | resize 21<CR>:term<CR>iconda activate $CDE<CR>ipython<CR><C-\\><C-n><C-W>k:SlimeConfig<CR><CR>', opts)
 
     vim.keymap.set({'n', 'i', 'v'}, '<localleader>cf', '<Esc>:SlimeConfig<CR>')
     vim.keymap.set({'n', 'i', 'v'}, '<localleader><CR>', '<Esc>:lua sendIndentedBlock()<CR>i')
