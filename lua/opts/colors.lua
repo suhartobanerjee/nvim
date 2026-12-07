@@ -1,3 +1,2 @@
--- vim.cmd[[colorscheme tokyonight-night]]
--- vim.cmd.colorscheme("dracula-soft")
-vim.cmd.colorscheme("gruvbox")
+-- vim.cmd.colorscheme("catppuccin-macchiato")
+vim.cmd.colorscheme("catppuccin-mocha")

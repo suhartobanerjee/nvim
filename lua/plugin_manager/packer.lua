@@ -83,8 +83,6 @@ return require('packer').startup(function(use)
     --     opts = {},
     -- }
 
-    use {
-        'Mofiqul/dracula.nvim'
-    }
+    use { "catppuccin/nvim", as = "catppuccin" }
 
 end)
